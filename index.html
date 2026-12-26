@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#111116" />
+  <title>Stickman Studio — Make a video</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="#top"><span class="brand-mark">s</span><span>stickman<span class="brand-muted">studio</span></span></a>
+      <span class="save-state" id="save-state">Saved on this device</span>
+    </header>
+
+    <main id="top">
+      <div class="page-title"><div><p class="eyebrow">YOUR LITTLE ANIMATION WORKSHOP</p><h1>Make a stickman video</h1><p class="subhead">Create scenes, record your voice, and export a finished clip.</p></div></div>
+
+      <section class="editor-grid">
+        <div class="preview-column">
+          <section class="preview-card">
+            <div class="preview-heading"><div><span class="live-dot"></span><span id="preview-label">SCENE 1 PREVIEW</span></div><label class="ratio-control">FORMAT<select id="ratio"><option value="portrait">Phone 9:16</option><option value="landscape">Landscape 16:9</option></select></label></div>
+            <div class="stage-wrap"><canvas id="stage" width="720" height="1280" aria-label="Animated stickman preview"></canvas><div class="stage-caption" id="stage-caption"></div><div class="stage-start" id="stage-start"><span>☝</span><br />Your stickman lives here</div></div>
+            <div class="preview-controls"><button id="play-button" class="play-button" type="button"><span>▶</span> Preview video</button><span id="preview-time">0:00</span></div>
+          </section>
+
+          <section class="timeline-card">
+            <div class="block-heading"><div><span class="step">01</span><h2>Your scenes</h2></div><button id="add-scene" class="small-action" type="button">＋ Add scene</button></div>
+            <div id="scene-list" class="scene-list" aria-label="Video scenes"></div>
+            <p class="help-text">Tap a scene to edit it. Each scene appears for 4 seconds.</p>
+          </section>
+        </div>
+
+        <div class="tools-column">
+          <section class="tool-card scene-editor">
+            <div class="block-heading"><div><span class="step">02</span><h2>Edit this scene</h2></div><button id="delete-scene" class="icon-button" type="button" aria-label="Delete current scene">⌫</button></div>
+            <label class="field-label" for="scene-caption">CAPTION / SCENE TEXT</label>
+            <textarea id="scene-caption" rows="2" maxlength="120" placeholder="What happens in this scene?"></textarea>
+            <div class="field-grid">
+              <label><span class="field-label">BACKGROUND</span><select id="backdrop"><option value="park">Sunny park</option><option value="city">City at night</option><option value="room">Cozy room</option><option value="space">Outer space</option><option value="plain">Plain paper</option></select></label>
+              <label><span class="field-label">ACTION</span><select id="action"><option value="wave">Wave hello</option><option value="walk">Walk</option><option value="jump">Jump</option><option value="think">Think</option><option value="sit">Sit</option><option value="dance">Dance</option></select></label>
+            </div>
+            <label class="field-label color-label" for="ink">STICKMAN COLOR <span id="color-name">Ink</span></label>
+            <div class="color-row"><div class="swatches" role="group" aria-label="Stickman color"><button class="swatch active" type="button" data-color="#24242b" aria-label="Black" style="--swatch:#24242b"></button><button class="swatch" type="button" data-color="#ee5f55" aria-label="Coral" style="--swatch:#ee5f55"></button><button class="swatch" type="button" data-color="#5587ea" aria-label="Blue" style="--swatch:#5587ea"></button><button class="swatch" type="button" data-color="#8058d6" aria-label="Purple" style="--swatch:#8058d6"></button><button class="swatch" type="button" data-color="#398f69" aria-label="Green" style="--swatch:#398f69"></button></div><input id="ink" type="color" value="#24242b" aria-label="Custom stickman color" /></div>
+          </section>
+
+          <section class="tool-card voice-card">
+            <div class="block-heading"><div><span class="step">03</span><h2>Voice & captions</h2></div><span class="included">IN VIDEO</span></div>
+            <label class="field-label" for="narration">VOICEOVER SCRIPT</label>
+            <textarea id="narration" rows="3" maxlength="1600" placeholder="Write what you want the AI voice to say."></textarea>
+            <div class="voice-actions"><button type="button" class="copy-script" id="copy-narration">Copy script</button><a class="voice-studio-link" href="https://github.com/debpalash/VoiceStudio/releases/latest" target="_blank" rel="noreferrer">Get VoiceStudio ↗</a></div>
+            <div class="voice-import"><button type="button" class="import-button" id="import-voice"><span>＋</span> Import AI voice audio</button><input id="voice-file" type="file" accept="audio/*,.wav,.mp3,.m4a,.aac,.ogg,.webm" hidden /><span id="voice-file-name">Generate in VoiceStudio, then choose its audio file</span></div>
+            <div class="record-row"><button type="button" class="record-button" id="record-button"><span class="record-dot"></span><span id="record-label">Record my own voice</span></button><span id="record-time" class="record-time">Optional</span></div>
+            <audio id="voice-preview" controls hidden></audio>
+            <div class="caption-note"><span>CC</span><p>Captions are made from your scene text and burned into the video. You can also download an SRT file.</p></div>
+          </section>
+
+          <section class="export-card">
+            <div class="export-heading"><div class="export-icon">↗</div><div><h2>Ready when you are</h2><p>Your video includes animation, narration, and captions.</p></div></div>
+            <button type="button" class="export-button" id="export-button"><span id="export-label">Export video package</span><span>↓</span></button>
+            <div class="export-progress" id="export-progress" hidden><div class="progress-track"><span id="progress-bar"></span></div><span id="progress-label">Rendering your video…</span></div>
+            <p class="export-foot">Downloads a video, caption file, and editable project file.</p>
+          </section>
+        </div>
+      </section>
+      <p class="local-note">Your project stays in this browser on this device.</p>
+    </main>
+    <div id="toast" class="toast" role="status"></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
